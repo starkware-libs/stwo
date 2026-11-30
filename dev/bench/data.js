@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1786604445149,
+  "lastUpdate": 1796038432325,
   "repoUrl": "https://github.com/starkware-libs/stwo",
   "entries": {
     "Benchmark": [
@@ -176491,6 +176491,348 @@ window.BENCHMARK_DATA = {
             "name": "cpu polynomial commitment 2^20",
             "value": 555407061,
             "range": "± 11484359",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "161198342+idan-starkware@users.noreply.github.com",
+            "name": "Idan Shamam",
+            "username": "idan-starkware"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d5a6afa9be3bea86032156401d37c079ddd3204d",
+          "message": "ci: explicit GITHUB_TOKEN permissions for jobs that write (#1462)\n\nThe org default GITHUB_TOKEN is moving to read-only (contents: read,\npackages: read). Give the jobs that write with the token explicit\njob-level permissions so they keep working after the switch.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T13:17:48+02:00",
+          "tree_id": "f2f14bc755192788f2041b1b852f3cc43ac48360",
+          "url": "https://github.com/starkware-libs/stwo/commit/d5a6afa9be3bea86032156401d37c079ddd3204d"
+        },
+        "date": 1796038429778,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "simd barycentric_eval_at_secure_field_point 2^20",
+            "value": 99891,
+            "range": "± 3076",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu barycentric_eval_at_secure_field_point 2^20",
+            "value": 1255851,
+            "range": "± 11247",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd barycentric_eval_at_secure_point_weights_calculation 2^20",
+            "value": 56827201,
+            "range": "± 987324",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu barycentric_eval_at_secure_point_weights_calculation 2^20",
+            "value": 11881271396,
+            "range": "± 83728171",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd bit_rev 26bit",
+            "value": 30289650,
+            "range": "± 731748",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu bit_rev 24bit",
+            "value": 123289008,
+            "range": "± 30351225",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd eval_at_secure_field_point 2^20",
+            "value": 92196,
+            "range": "± 2377",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu eval_at_secure_field_point 2^20",
+            "value": 15053757,
+            "range": "± 123972",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd eval_at_secure_field_point_by_folding 2^20",
+            "value": 1940933,
+            "range": "± 83790",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu eval_at_secure_field_point_by_folding 2^20",
+            "value": 261960731,
+            "range": "± 2144852",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/16",
+            "value": 88384,
+            "range": "± 4714",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/17",
+            "value": 87322,
+            "range": "± 19139",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/18",
+            "value": 129525,
+            "range": "± 17987",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/19",
+            "value": 213317,
+            "range": "± 31954",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/20",
+            "value": 349530,
+            "range": "± 28842",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/21",
+            "value": 727303,
+            "range": "± 147631",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/22",
+            "value": 1526042,
+            "range": "± 145496",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/23",
+            "value": 5634905,
+            "range": "± 490567",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/24",
+            "value": 14222684,
+            "range": "± 2740883",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/25",
+            "value": 30060505,
+            "range": "± 1681100",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/26",
+            "value": 65034858,
+            "range": "± 5629254",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/27",
+            "value": 113337738,
+            "range": "± 1579573",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "iffts/simd ifft/28",
+            "value": 222211224,
+            "range": "± 4523549",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "ifft parts/simd ifft_vecwise_loop 2^14",
+            "value": 9497,
+            "range": "± 98",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "ifft parts/simd ifft3_loop 2^14",
+            "value": 2974,
+            "range": "± 63",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "ifft parts/simd transpose_vecs 2^20",
+            "value": 82189,
+            "range": "± 11485",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "rfft/simd rfft 24bit",
+            "value": 19340306,
+            "range": "± 605165",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "M31 mul",
+            "value": 17109115,
+            "range": "± 96029",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "M31 add",
+            "value": 12024063,
+            "range": "± 643432",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "CM31 mul",
+            "value": 104740332,
+            "range": "± 801783",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "CM31 add",
+            "value": 13620423,
+            "range": "± 116626",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "SecureField mul",
+            "value": 405410458,
+            "range": "± 6013759",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "SecureField add",
+            "value": 14849743,
+            "range": "± 128240",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "mul_simd",
+            "value": 5458276,
+            "range": "± 155511",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "add_simd",
+            "value": 2333141,
+            "range": "± 131764",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sub_simd",
+            "value": 2290363,
+            "range": "± 11508",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fold_line",
+            "value": 465236,
+            "range": "± 5863",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "accumulate_numerators 2^21 x 100 cols",
+            "value": 29601607,
+            "range": "± 423021",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_quotients_and_combine 2^21 x 10 pts",
+            "value": 20245707,
+            "range": "± 318803",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd grand product lookup 2^16",
+            "value": 1135347,
+            "range": "± 37412",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd grand product lookup batch 4x 2^16",
+            "value": 4762413,
+            "range": "± 198889",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd generic logup lookup 2^16",
+            "value": 2387032,
+            "range": "± 77655",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd multiplicities logup lookup 2^16",
+            "value": 2092721,
+            "range": "± 95233",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd singles logup lookup 2^16",
+            "value": 1894112,
+            "range": "± 68343",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu grand product lookup 2^16",
+            "value": 4431312,
+            "range": "± 128810",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu grand product lookup batch 4x 2^16",
+            "value": 17558456,
+            "range": "± 512116",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu generic logup lookup 2^16",
+            "value": 10090836,
+            "range": "± 301244",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu multiplicities logup lookup 2^16",
+            "value": 9063606,
+            "range": "± 213058",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu singles logup lookup 2^16",
+            "value": 7517711,
+            "range": "± 142884",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "merkle throughput/simd merkle",
+            "value": 2835036,
+            "range": "± 232122",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "merkle throughput/cpu merkle",
+            "value": 150061565,
+            "range": "± 1309632",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "simd polynomial commitment 2^20",
+            "value": 91287308,
+            "range": "± 1860352",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cpu polynomial commitment 2^20",
+            "value": 556092142,
+            "range": "± 11592986",
             "unit": "ns/iter"
           }
         ]
