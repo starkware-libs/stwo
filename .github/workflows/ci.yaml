@@ -116,6 +116,8 @@ jobs:
           RUSTFLAGS: -C target-cpu=native -C target-feature=+${{ matrix.target-feature }}
 
   run-avx512-bench:
+    permissions:
+      contents: write
     runs-on: namespace-profile-starkware-libs-stwo-large-ubuntu-24-04-amd64
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -145,6 +147,8 @@ jobs:
           alert-comment-cc-users: "@gilbens-starkware"
 
   run-avx512-bench-parallel:
+    permissions:
+      contents: write
     runs-on: namespace-profile-starkware-libs-stwo-large-ubuntu-24-04-amd64
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
