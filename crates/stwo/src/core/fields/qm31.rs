@@ -111,6 +111,16 @@ impl TryInto<M31> for QM31 {
 }
 
 impl FieldExpOps for QM31 {
+    fn square(&self) -> Self {
+        // (a + bu)^2 = (a^2 + (2+i)b^2) + ((a + b)^2 - a^2 - b^2)u, with u^2 = 2 + i:
+        // three CM31 squarings (6 base field multiplications).
+        let Self(a, b) = *self;
+        let a2 = a.square();
+        let b2 = b.square();
+        let ib2 = CM31(-b2.1, b2.0);
+        Self(a2 + b2 + b2 + ib2, (a + b).square() - a2 - b2)
+    }
+
     fn inverse(&self) -> Self {
         assert!(!self.is_zero(), "0 has no inverse");
         // (a + bu)^-1 = (a - bu) / (a^2 - (2+i)b^2).
@@ -139,6 +149,28 @@ mod tests {
     use crate::core::fields::FieldExpOps;
     use crate::core::fields::m31::P;
     use crate::m31;
+
+    #[test]
+    fn test_square() {
+        use rand::rngs::SmallRng;
+        use rand::{Rng, SeedableRng};
+
+        for qm in [
+            qm31!(0, 0, 0, 0),
+            qm31!(1, 0, 0, 0),
+            qm31!(0, 0, 1, 0),
+            qm31!(0, 0, 0, 1),
+            qm31!(P - 1, P - 1, P - 1, P - 1),
+            qm31!(1, P - 1, 1, P - 1),
+        ] {
+            assert_eq!(qm.square(), qm * qm);
+        }
+        let mut rng = SmallRng::seed_from_u64(0);
+        for _ in 0..1000 {
+            let qm: QM31 = rng.random();
+            assert_eq!(qm.square(), qm * qm);
+        }
+    }
 
     #[test]
     fn test_inverse() {
