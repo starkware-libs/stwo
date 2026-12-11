@@ -62,6 +62,12 @@ impl TryInto<M31> for CM31 {
 }
 
 impl FieldExpOps for CM31 {
+    fn square(&self) -> Self {
+        // (a + bi)^2 = (a + b)(a - b) + 2abi: 2 base field multiplications instead of 4.
+        let Self(a, b) = *self;
+        Self((a + b) * (a - b), (a + a) * b)
+    }
+
     fn inverse(&self) -> Self {
         assert!(!self.is_zero(), "0 has no inverse");
         // 1 / (a + bi) = (a - bi) / (a^2 + b^2).
@@ -83,6 +89,21 @@ mod tests {
     use crate::core::fields::FieldExpOps;
     use crate::core::fields::m31::P;
     use crate::m31;
+
+    #[test]
+    fn test_square() {
+        use rand::rngs::SmallRng;
+        use rand::{Rng, SeedableRng};
+
+        for cm in [cm31!(0, 0), cm31!(1, 0), cm31!(0, 1), cm31!(P - 1, P - 1), cm31!(1, P - 1)] {
+            assert_eq!(cm.square(), cm * cm);
+        }
+        let mut rng = SmallRng::seed_from_u64(0);
+        for _ in 0..1000 {
+            let cm: CM31 = rng.random();
+            assert_eq!(cm.square(), cm * cm);
+        }
+    }
 
     #[test]
     fn test_inverse() {
